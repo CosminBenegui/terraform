@@ -75,15 +75,12 @@ resource "libvirt_domain" "windows_server" {
     dev = ["hd", "cdrom"]
   }
 
-  # e1000 is built into Windows Server. virtio needs a driver the guest does not have.
   network_interface {
     network_name = "default"
-    model        = "e1000"
   }
 
   network_interface {
     network_id     = libvirt_network.internal_net.id
-    model          = "e1000"
     wait_for_lease = false
   }
 
@@ -111,6 +108,10 @@ resource "libvirt_domain" "windows_server" {
           <xsl:attribute name="dev">sda</xsl:attribute>
         </xsl:template>
         <xsl:template match="/domain/devices/disk[@device='disk']/address"/>
+        <!-- Provider 0.7 hardcodes virtio. Windows Server has the e1000 driver. -->
+        <xsl:template match="/domain/devices/interface[@type='network']/model/@type">
+          <xsl:attribute name="type">e1000</xsl:attribute>
+        </xsl:template>
       </xsl:stylesheet>
     XSLT
   }

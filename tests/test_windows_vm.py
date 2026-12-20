@@ -20,10 +20,15 @@ class WindowsVmTests(unittest.TestCase):
             main,
             "The original installer ISO must stay in Downloads",
         )
-        self.assertEqual(
-            main.count('"e1000"'),
-            2,
-            "Both NICs must be e1000 so Windows has a driver without a virtio ISO",
+        self.assertNotIn(
+            'model        = "e1000"',
+            main,
+            "Provider 0.7 rejects model on network_interface; set e1000 in the domain XSLT",
+        )
+        self.assertIn(
+            '<xsl:attribute name="type">e1000</xsl:attribute>',
+            main,
+            "The domain XSLT must set both NIC models to e1000 so Windows has a driver",
         )
         self.assertIn(
             "kreuzwerker/docker",
