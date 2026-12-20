@@ -42,7 +42,7 @@ jobs:
           cp -a . "$PROJECT_DIR"/
           rm -rf "$PROJECT_DIR/.git"
 
-      - name: Install xsltproc
+      - name: Install xsltproc for the Windows domain
         run: |
           sudo apt-get clean
           sudo rm -rf /var/lib/apt/lists/*
