@@ -20,6 +20,11 @@ class WindowsVmTests(unittest.TestCase):
             main,
             "The original installer ISO must stay in Downloads",
         )
+        self.assertEqual(
+            main.count('"e1000"'),
+            2,
+            "Both NICs must be e1000 so Windows has a driver without a virtio ISO",
+        )
         self.assertIn(
             "kreuzwerker/docker",
             main,
